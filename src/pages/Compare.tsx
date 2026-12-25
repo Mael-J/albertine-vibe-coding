@@ -2,8 +2,10 @@ import {useState} from 'react';
 import FundSearch from '../components/FundSearch';
 import {Fees,Overview} from '../components/Metrics';
 import Performance from '../components/Performance';
+import Positions from '../components/Positions';
+import Documents from '../components/Documents';
 import type {Fund} from '../api/client';
-const TABS={'Vue d’ensemble':Overview,Performances:Performance,Frais:Fees};
+const TABS={'Vue d’ensemble':Overview,Performances:Performance,Frais:Fees,Positions,Documents};
 type Tab=keyof typeof TABS;
 export default function Compare({funds,setFunds}:{funds:Fund[];setFunds:(f:Fund[])=>void}){
   const [tab,setTab]=useState<Tab>('Vue d’ensemble');

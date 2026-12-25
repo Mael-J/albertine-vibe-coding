@@ -22,6 +22,7 @@ export default function App(){
       <p>Les données présentées proviennent d’informations publiques de Morningstar.com, collectées par web scraping. Ni Albertine ni ce rapport ne sont affiliés à Morningstar, approuvés par elle ou commercialement associés à elle.</p>
       <p>Ce rapport est fourni uniquement à titre d’information et de démonstration des capacités du système de reporting. Il ne constitue ni un conseil en investissement, ni une recommandation, ni une offre d’achat ou de vente d’un instrument financier.</p>
       <p>Albertine ne donne aucune garantie, expresse ou implicite, quant à l’exactitude, l’exhaustivité ou l’actualité des données et décline toute responsabilité en cas d’erreur ou d’omission.</p>
+      <p className="credits">Crédits : « Les Coquelicots » · d’après Claude Monet, 1873 ; « Arabesque 1 » · d’après Claude Debussy, 1890 ; « Code » · d’après Claude Anthropic, {d.getFullYear()}.</p>
     </footer>
   </>;
 }

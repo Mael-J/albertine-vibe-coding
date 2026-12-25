@@ -13,7 +13,7 @@ function useRow<E extends Endpoint>(funds:Fund[],endpoint:E,label:string,pick:(d
     failed:q.map(r=>r.isError?()=>void r.refetch():undefined)};
 }
 const pct=(v:unknown):Cell=>({value:num(v),view:fmt(num(v),' %')});
-const txt=(v?:string):Cell=>({value:null,view:v||'N/A'});
+const txt=(v?:string|null):Cell=>({value:null,view:v||'N/A'});
 const scale=(v:unknown,max:number,colors:string):Cell=>{
   const n=num(v);
   return {value:n,view:n===null?'N/A':<>{fmt(n)} / {max}<div className="scale" style={{background:`linear-gradient(90deg,${colors})`}}>
@@ -28,7 +28,10 @@ const ytd=(d:Payloads['fund-trailing-return'])=>{
 function Table({funds,rows}:{funds:Fund[];rows:Row[]}){
   return <div className="scroll"><table>
     <thead><tr><th>Indicateur</th>{funds.map(f=><th key={f.securityID}>{f.name}</th>)}</tr></thead>
-    <tbody>{rows.map(r=><tr key={r.label}><th title={r.help}>{r.label}{r.help&&' ⓘ'}</th>
+    <tbody>{rows.map((r,index)=><tr key={r.label}><th scope="row">{r.label}{r.help&&<span className="metric-help-wrap">
+      <button type="button" className="metric-help-trigger" aria-label={`Information sur ${r.label}`} aria-describedby={`metric-help-${index}`} title={r.help}>ⓘ</button>
+      <span className="metric-help-text" id={`metric-help-${index}`} role="tooltip">{r.help}</span>
+    </span>}</th>
       {r.cells.map((c,i)=><td key={funds[i].securityID} className={c.tone??rankClass(c.value,r.cells.map(x=>x.value),r.better)}>
         {r.pending[i]?<div className="skeleton"/>:r.failed[i]?<button onClick={r.failed[i]}>Erreur, réessayer</button>:c.view}</td>)}</tr>)}</tbody>
   </table></div>;
