@@ -13,6 +13,7 @@ section{max-width:1100px;margin:auto;padding:40px 24px}
 .hero .sound-btn:active{transform:scale(.95)}
 .hero .sound-btn:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
 .btn{display:inline-block;padding:10px 22px;background:#fff;color:var(--navy);border:1px solid #fff;border-radius:4px;text-decoration:none}.ghost{background:none;color:#fff}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .service{display:grid;grid-template-columns:40px 1.3fr 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--lav)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.chips li{border-bottom:3px solid var(--rose);padding:4px 8px}
 .contact a{color:inherit;display:inline-flex;gap:8px}

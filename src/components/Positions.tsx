@@ -56,8 +56,8 @@ function AllocationChart({kind,funds,queries}:{kind:AllocationKind;funds:Fund[];
         <XAxis dataKey="label" interval={0} angle={-35} textAnchor="end" height={90} tick={{fontSize:11}}/>
         <YAxis tickFormatter={(value:number)=>`${value}%`} width={48}/>
         <Tooltip formatter={(value:number)=>`${fmt(value)} %`}/>
-        <Legend formatter={(id:string)=>series.find(item=>item.id===id)?.name??id}/>
-        {series.map((item,index)=><Bar key={item.id} dataKey={item.id} name={item.id} fill={COLORS[index%COLORS.length]} maxBarSize={28}/>)}
+        <Legend/>
+        {series.map((item,index)=><Bar key={item.id} dataKey={item.id} name={item.name} fill={COLORS[index%COLORS.length]} maxBarSize={28}/>)}
       </BarChart>
     </ResponsiveContainer>
   </div>;

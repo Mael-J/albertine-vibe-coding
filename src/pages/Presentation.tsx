@@ -26,7 +26,7 @@ export default function Presentation(){
       </button>
       <div><h1>Le temps retrouvé pour ce qui importe vraiment</h1>
         <p>Albertine développe des logiciels sur mesure pour la gestion d’actifs : 10 ans d’expérience en Asset Management, toutes classes d’actifs (fonds, actions, obligations), de l’entrepreneur à l’institution internationale.</p>
-        <Link className="btn" to="/contact">Nous contacter</Link> <Link className="btn ghost" to="/fonds">Comparer des fonds</Link></div>
+        <div className="hero-actions"><Link className="btn" to="/contact">Nous contacter</Link><Link className="btn ghost" to="/fonds">Comparer des fonds</Link></div></div>
     </section>
     <section><h2>Notre expertise</h2>
       {services.map(({Icon,title,text,items})=><article className="service" key={title}>
