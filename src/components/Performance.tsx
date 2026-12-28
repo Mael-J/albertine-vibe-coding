@@ -52,7 +52,7 @@ export default function Performance({funds}:{funds:Fund[]}){
   const trailingPeriods=trailing.flatMap(q=>q.data?.columnDefs??[]).filter((period,index,all)=>all.indexOf(period)===index);
   const trailingValues=funds.map((_,i)=>{
     const columns=trailing[i]?.data?.columnDefs??[];
-    return trailingPeriods.map(period=>{const index=columns.indexOf(period);return index<0?null:num(trailing[i]?.data?.netReturn?.[index])});
+    return trailingPeriods.map(period=>{const index=columns.indexOf(period);return index<0?null:num(trailing[i]?.data?.totalReturnNAV?.[index])});
   });
   const all=[...history,...table,...trailing];
 

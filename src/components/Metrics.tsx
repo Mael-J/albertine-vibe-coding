@@ -22,7 +22,7 @@ const scale=(v:unknown,max:number,colors:string):Cell=>{
 const ESG='#82c785,#fbd97a,#f6ab6b,#f47e62', CARBON='#2b033d,#010b7a,#89137f,#f47e62';
 const ytd=(d:Payloads['fund-trailing-return'])=>{
   const i=d.columnDefs?.findIndex(c=>/ytd|yeartodate/i.test(c.replace(/[\s-]/g,'')))??-1;
-  return pct(i<0?null:d.netReturn?.[i]);
+  return pct(i<0?null:d.totalReturnNAV?.[i]);
 };
 
 function Table({funds,rows}:{funds:Fund[];rows:Row[]}){

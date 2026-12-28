@@ -27,7 +27,7 @@ export interface Payloads{
   'fund-investment-fee':{actualInvestmentFees?:{managementFee?:N;ongoingCost?:N}};
   'fund-fee-mifid':{Mifid?:{MaximumEntryCostAcquired?:N;MaximumExistCostAcquired?:N}};
   'fund-fee-level':{morningstarFeeLevelPercentileRank?:N;median?:N;fundFee?:N};
-  'fund-trailing-return':{columnDefs?:string[];netReturn?:(number|string|null)[]};
+  'fund-trailing-return':{columnDefs?:string[];totalReturnNAV?:(number|string|null)[]};
   'fund-esg-data':{esgData?:{fundSustainabilityScore?:N;portfolioSovereignsustainabilityscore?:N}};
   'fund-carbon-metrics':{portfolioCarbonRiskScore?:N};
   'fund-historical-data':{indexName?:string;categoryName?:string;graphData?:{fund?:Point[];fundNav?:Point[];index?:Point[];category?:Point[]}};
